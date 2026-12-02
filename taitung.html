@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>【致 大人們的任性休日】台東3D2N微醺輕旅行</title>
+    <title>【致 大人們】台東3D2N微醺輕旅行</title>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@300;400;500;700&display=swap');
 
@@ -32,20 +32,35 @@
         /* Hero Section / Cover */
         .hero {
             position: relative;
-            height: 100vh;
-            min-height: 800px;
+            min-height: 100vh; /* 確保至少有一個螢幕高，超過會自動延伸 */
             display: flex;
             align-items: center;
             justify-content: center;
-            background: linear-gradient(rgba(15, 76, 117, 0.4), rgba(27, 38, 44, 0.8)), url('https://images.unsplash.com/photo-1506477331477-33d5d8b3dc85?q=80&w=2000&auto=format&fit=crop') center/cover fixed;
             color: white;
             text-align: center;
-            padding: 20px;
+            padding: 80px 20px; /* 增加上下內距避免貼邊 */
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            object-fit: cover;
+            z-index: 0;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(rgba(15, 76, 117, 0.4), rgba(27, 38, 44, 0.8));
+            z-index: 1;
         }
 
         .hero-content {
-            max-width: 800px;
+            max-width: 1000px;
             z-index: 2;
+            position: relative;
+            width: 100%;
         }
 
         .hero-content h1 {
@@ -65,7 +80,7 @@
         /* Manifesto Quotes */
         .manifesto-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* 縮小最小寬度以適應小螢幕 */
             gap: 20px;
             margin-top: 40px;
         }
@@ -159,8 +174,14 @@
         .card-image {
             flex: 0 0 45%;
             min-height: 350px;
-            background-size: cover;
-            background-position: center;
+            position: relative;
+        }
+
+        .card-image img {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            object-fit: cover;
         }
 
         .card-content {
@@ -201,23 +222,18 @@
         }
 
         .action-box {
-            background-color: #F0F7FA;
-            border-left: 4px solid var(--secondary);
+            background-color: #F4FAFC;
+            border-left: 3px solid var(--secondary);
             padding: 20px;
             border-radius: 0 8px 8px 0;
         }
 
-        .action-box h4 {
-            margin: 0 0 10px 0;
-            color: var(--primary);
-            font-size: 1.1rem;
-        }
-
-        .action-box ul {
+        .action-box p {
             margin: 0;
-            padding-left: 20px;
             color: var(--text-dark);
-            line-height: 1.6;
+            line-height: 1.8;
+            font-weight: 300;
+            letter-spacing: 0.5px;
         }
 
         /* Footer CTA */
@@ -237,14 +253,19 @@
             font-size: 1.2rem;
             color: #aaa;
             margin-bottom: 40px;
+            line-height: 1.6;
         }
 
         /* Responsive */
         @media (max-width: 768px) {
-            .hero-content h1 { font-size: 2.5rem; }
+            .hero { padding: 60px 15px; } /* 手機版略調內距 */
+            .hero-content h1 { font-size: 2.2rem; margin-bottom: 15px; } /* 標題縮小 */
+            .hero-content p.subtitle { font-size: 1rem; margin-bottom: 30px; line-height: 1.5; }
+            .manifesto-grid { grid-template-columns: 1fr; } /* 手機版強制單行排列 */
             .itinerary-card, .itinerary-card:nth-child(even) { flex-direction: column; }
             .card-image { min-height: 250px; }
             .card-content { padding: 25px; }
+            .cta-section h2 { font-size: 2rem; }
         }
     </style>
 </head>
@@ -252,9 +273,11 @@
 
     <!-- Hero Section / Cover -->
     <header class="hero">
+        <img class="hero-bg" src="https://images.unsplash.com/photo-1552354516-419aee9dcf37?auto=format&fit=crop&w=2000&q=80" alt="台東絕美風景">
+        <div class="hero-overlay"></div>
         <div class="hero-content">
-            <h1 class="serif">致 大人們的任性休日</h1>
-            <p class="subtitle">2026.12.24 - 12.26 ｜ 8位大人的放風度假 ＋ 拋開日常的沉浸式休日</p>
+            <h1 class="serif">致 大人們</h1>
+            <p class="subtitle">2026.12.24 - 12.26 ｜ 大人們的放風度假 ＋ 拋開日常的沉浸式休日</p>
             
             <div class="manifesto-grid">
                 <div class="quote-card">
@@ -288,8 +311,8 @@
     <!-- Itinerary Section -->
     <main class="section">
         <div class="section-header">
-            <h2 class="serif">行程提案：慢奢與微醺的交響</h2>
-            <p>不求景點多，只求待得久。用四台機車的彈性，勾勒最Chill的家族旅行。</p>
+            <h2 class="serif">✅ 行程確認：慢奢與微醺的交響</h2>
+            <p>不求景點多，只求待得久。用機車出遊的彈性，勾勒最Chill的家族旅行。</p>
         </div>
 
         <!-- Day 1 -->
@@ -297,7 +320,9 @@
             <div class="day-title serif">Day 1：啟程與落地 ｜ 12/24 (四)</div>
             
             <div class="itinerary-card">
-                <div class="card-image" style="background-image: url('https://images.unsplash.com/photo-1543269865-cbf427effbad?q=80&w=1000&auto=format&fit=crop');"></div>
+                <div class="card-image">
+                    <img src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=1000&q=80" alt="取車">
+                </div>
                 <div class="card-content">
                     <span class="time-badge">12:15 - 13:00</span>
                     <h3>抵達台東 & 翔順機車取車</h3>
@@ -305,18 +330,15 @@
                         <span>📍</span> 台東火車站 & 翔順機車出租 (出站步行即達)
                     </div>
                     <div class="action-box">
-                        <h4>🎯 這裡可以幹嘛：</h4>
-                        <ul>
-                            <li>在翔順機車全體牽到超舒適的「新大地名流125」，寬大平坦的坐墊讓每個人都能享受平穩舒適的騎乘體驗。</li>
-                            <li>分配行李，將行囊妥善收進車廂或掛在踏板，機動性點滿。</li>
-                            <li>深呼吸，感受台東特有的陽光與空氣，準備切換放假模式。</li>
-                        </ul>
+                        <p>🌿 <strong>隨心啟程：</strong>跨上寬敞舒適的座駕，感受台東特有的陽光與空氣。將行囊與繁雜的思緒一同收起，讓微風引領我們，正式切換到純粹的放假頻率。</p>
                     </div>
                 </div>
             </div>
 
             <div class="itinerary-card">
-                <div class="card-image" style="background-image: url('https://images.unsplash.com/photo-1425913397330-cf8af2ff40a1?q=80&w=1000&auto=format&fit=crop');"></div>
+                <div class="card-image">
+                    <img src="https://images.unsplash.com/photo-1513836279014-a89f7a76ae86?auto=format&fit=crop&w=1000&q=80" alt="台東森林公園">
+                </div>
                 <div class="card-content">
                     <span class="time-badge">15:30 - 17:30</span>
                     <h3>台東森林公園 (琵琶湖)</h3>
@@ -324,18 +346,15 @@
                         <span>📍</span> 台東縣台東市華泰路300號
                     </div>
                     <div class="action-box">
-                        <h4>🎯 這裡可以幹嘛：</h4>
-                        <ul>
-                            <li>租借「電動四輪休閒車」，全家一起輕鬆代步，微風中穿梭黑森林。</li>
-                            <li>在琵琶湖畔拍下第一張家族大合照，不用濾鏡就美到發泡。</li>
-                            <li>享受被木麻黃林包圍的芬多精，徹底洗淨城市喧囂。</li>
-                        </ul>
+                        <p>🌿 <strong>沉浸森呼吸：</strong>不需追趕時間，全家乘著休閒車穿梭在木麻黃林間。感受琵琶湖畔微風輕拂，讓大自然的芬多精，溫柔洗淨城市裡累積的喧囂與疲憊。</p>
                     </div>
                 </div>
             </div>
 
             <div class="itinerary-card">
-                <div class="card-image" style="background-image: url('https://images.unsplash.com/photo-1514933651103-005eec06c04b?q=80&w=1000&auto=format&fit=crop');"></div>
+                <div class="card-image">
+                    <img src="https://images.unsplash.com/photo-1517400508447-f8dd518b86db?auto=format&fit=crop&w=1000&q=80" alt="鐵花村">
+                </div>
                 <div class="card-content">
                     <span class="time-badge">18:00 - 20:30</span>
                     <h3>鐵花新聚落 & 微光懸亭</h3>
@@ -343,12 +362,7 @@
                         <span>📍</span> 台東縣台東市新生路135巷26號
                     </div>
                     <div class="action-box">
-                        <h4>🎯 這裡可以幹嘛：</h4>
-                        <ul>
-                            <li>吃飽後漫步波浪屋，欣賞原住民文創手作。</li>
-                            <li>專屬微醺時間：在周邊特色餐酒館點杯精釀啤酒或無酒精特調，舉杯慶祝美好的夜晚。</li>
-                            <li>聽著街頭藝人的歌聲，感受台東夜晚獨有的「慢活微醺感」。</li>
-                        </ul>
+                        <p>🌿 <strong>微醺慢夜：</strong>夜幕低垂，溫暖的熱氣球燈海點亮了心情。在充滿文創氣息的聚落裡漫步，聽著隨性的吉他聲，點一杯特調，享受這份專屬大人的慢活微醺。</p>
                     </div>
                 </div>
             </div>
@@ -359,7 +373,9 @@
             <div class="day-title serif" style="background-color: var(--secondary);">Day 2：向海借點時間 ｜ 12/25 (五)</div>
             
             <div class="itinerary-card">
-                <div class="card-image" style="background-image: url('https://images.unsplash.com/photo-1516815231560-8f41ec531527?q=80&w=1000&auto=format&fit=crop');"></div>
+                <div class="card-image">
+                    <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1000&q=80" alt="加路蘭海岸">
+                </div>
                 <div class="card-content">
                     <span class="time-badge">10:30 - 11:30</span>
                     <h3>加路蘭海岸風景區</h3>
@@ -367,18 +383,15 @@
                         <span>📍</span> 台東縣台東市台11線157公里處
                     </div>
                     <div class="action-box">
-                        <h4>🎯 這裡可以幹嘛：</h4>
-                        <ul>
-                            <li>騎車沿著最美台11線北上，沿途海風就是最好的保養品。</li>
-                            <li>在寬闊的大草皮與漂流木藝術裝置前，拍出時尚大片。</li>
-                            <li>坐在海邊木椅上，聽太平洋的浪濤聲，什麼都不做也很美好。</li>
-                        </ul>
+                        <p>🌿 <strong>聽海療癒：</strong>沿著最美的台11線騎行，讓海風成為最好的保養品。在寬闊的草地與無邊際的太平洋前，只需靜靜坐著聽浪濤聲，將心事全部交給大海。</p>
                     </div>
                 </div>
             </div>
 
             <div class="itinerary-card">
-                <div class="card-image" style="background-image: url('https://images.unsplash.com/photo-1497935586351-b67a49e012bf?q=80&w=1000&auto=format&fit=crop');"></div>
+                <div class="card-image">
+                    <img src="https://images.unsplash.com/photo-1505118380757-91f5f5632de0?auto=format&fit=crop&w=1000&q=80" alt="富山護漁區">
+                </div>
                 <div class="card-content">
                     <span class="time-badge">11:30 - 14:00</span>
                     <h3>富山護漁區 ＆ 逐浪海景咖啡</h3>
@@ -386,18 +399,15 @@
                         <span>📍</span> 台東縣卑南鄉杉原20號 / 杉原24號
                     </div>
                     <div class="action-box">
-                        <h4>🎯 這裡可以幹嘛：</h4>
-                        <ul>
-                            <li>走在平穩的海上步道，買特製海藻饅頭餵食清澈海水裡的魚群，找回童心與純粹的快樂。</li>
-                            <li>中午無縫接軌至旁邊的海景餐廳，免去舟車勞頓。</li>
-                            <li>坐在海景第一排吃南洋風味餐、喝冰沙，享受出國渡假般的Chill氛圍。</li>
-                        </ul>
+                        <p>🌿 <strong>湛藍時光：</strong>漫步在平穩的海上步道，看著清澈海水裡自在游動的魚群，找回純粹的童心。隨後在海景第一排品嚐南洋風味，讓味蕾與身心一同飛向熱帶島嶼。</p>
                     </div>
                 </div>
             </div>
 
             <div class="itinerary-card">
-                <div class="card-image" style="background-image: url('https://images.unsplash.com/photo-1473093295043-cdd812d0e601?q=80&w=1000&auto=format&fit=crop');"></div>
+                <div class="card-image">
+                    <img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=1000&q=80" alt="原住民風味餐">
+                </div>
                 <div class="card-content">
                     <span class="time-badge">17:30 - 19:30</span>
                     <h3>原始部落山地美食</h3>
@@ -405,12 +415,7 @@
                         <span>📍</span> 台東縣卑南鄉利嘉路689巷19號
                     </div>
                     <div class="action-box">
-                        <h4>🎯 這裡可以幹嘛：</h4>
-                        <ul>
-                            <li>大啖需要提前預約才吃得到的「招牌桶烤全雞」與「鹽烤台灣鯛」。</li>
-                            <li>位於半山腰，擁有絕佳視野，邊吃原住民風味合菜邊俯瞰台東市百萬夜景。</li>
-                            <li>感受原住民餐廳特有的熱情活力，一家人圍在一起圓滿這一天。</li>
-                        </ul>
+                        <p>🌿 <strong>煙火氣與星空：</strong>半山腰的晚風帶著烤雞的香氣，俯瞰台東市的百萬夜景。家人們圍坐一桌，在部落熱情的氛圍中，用最純粹的笑容與美味，圓滿這一天的美好。</p>
                     </div>
                 </div>
             </div>
@@ -421,7 +426,9 @@
             <div class="day-title serif" style="background-color: var(--accent); color: var(--primary);">Day 3：滿載而歸 ｜ 12/26 (六)</div>
             
             <div class="itinerary-card">
-                <div class="card-image" style="background-image: url('https://images.unsplash.com/photo-1470071131384-001b85755536?q=80&w=1000&auto=format&fit=crop');"></div>
+                <div class="card-image">
+                    <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1000&q=80" alt="卑南遺址公園">
+                </div>
                 <div class="card-content">
                     <span class="time-badge">10:30 - 12:00</span>
                     <h3>卑南遺址公園</h3>
@@ -429,18 +436,15 @@
                         <span>📍</span> 台東縣台東市文化公園路200號
                     </div>
                     <div class="action-box">
-                        <h4>🎯 這裡可以幹嘛：</h4>
-                        <ul>
-                            <li>睡飽退房後，來到距離火車站極近的公園晨間散步。</li>
-                            <li>漫步在平坦開闊的草地，或參觀史前遺址，隨心所欲地探索與放空。</li>
-                            <li>用緩慢的步調，做為旅程準備收心的過渡期。</li>
-                        </ul>
+                        <p>🌿 <strong>晨光靜心：</strong>睡到自然醒的早晨，漫步在開闊的綠色草皮與林蔭間。讓溫暖的陽光灑滿全身，用最從容的步調為靈魂充飽電，作為收心的溫柔過渡。</p>
                     </div>
                 </div>
             </div>
 
             <div class="itinerary-card">
-                <div class="card-image" style="background-image: url('https://images.unsplash.com/photo-1563805042-7684c8831b15?q=80&w=1000&auto=format&fit=crop');"></div>
+                <div class="card-image">
+                    <img src="https://images.unsplash.com/photo-1577968897966-3d4325b36b61?auto=format&fit=crop&w=1000&q=80" alt="伴手禮採購">
+                </div>
                 <div class="card-content">
                     <span class="time-badge">13:30 - 15:00</span>
                     <h3>伴手禮採購時間</h3>
@@ -448,12 +452,7 @@
                         <span>📍</span> 台東市區 (如：博愛路陳記麻糬、大同路楊記地瓜酥)
                     </div>
                     <div class="action-box">
-                        <h4>🎯 這裡可以幹嘛：</h4>
-                        <ul>
-                            <li>發揮大人的財力，狂買現做手工麻糬與地瓜酥。</li>
-                            <li>四台名流125大顯身手，把戰利品裝進車廂，優雅騎車不狼狽。</li>
-                            <li>帶著大包小包返回翔順歸還機車，搭上 16:00 的列車，把心留在台東。</li>
-                        </ul>
+                        <p>🌿 <strong>美好珍藏：</strong>將台東的好滋味與溫潤的手工點心，優雅地收進車廂。把這幾日的陽光、海風與回憶一併打包，帶著豐盈平靜的心，期待下一次的再出發。</p>
                     </div>
                 </div>
             </div>
@@ -463,9 +462,9 @@
     <!-- Footer -->
     <footer class="cta-section">
         <h2 class="serif">準備好要把靈魂重新開機了嗎？</h2>
-        <p>週六傍晚回到家，週日還有整整一天可以躺在沙發上回味照片。<br>這，就是大人系旅行的完美節奏。</p>
+        <p>週六傍晚回到家，週日還有整整一天可以躺在沙發上回味照片。<br>這，就是大人系旅行的節奏。</p>
         <div style="margin-top: 30px;">
-            <span style="border: 2px solid white; padding: 15px 40px; border-radius: 30px; font-weight: bold; letter-spacing: 2px;">立即揪團出發</span>
+            <span style="border: 2px solid white; padding: 15px 40px; border-radius: 30px; font-weight: bold; letter-spacing: 2px;">行李款好，準備出發 ✈️</span>
         </div>
     </footer>
 
