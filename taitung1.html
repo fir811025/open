@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>台東慢活放鬆之旅</title>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --bg-color: #f4f6f7;
+            --card-bg: #ffffff;
+            --text-main: #222222;
+            --text-light: #555555;
+        }
+        body {
+            font-family: 'PingFang TC', 'Microsoft JhengHei', 'Helvetica Neue', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6;
+            font-size: 16px; /* 提升基礎字體大小 */
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            border-bottom: 3px solid #ecf0f1;
+            padding-bottom: 25px;
+        }
+        .header h1 {
+            color: var(--primary);
+            font-size: 2.8em;
+            font-weight: 900;
+            margin: 0 0 15px 0;
+            letter-spacing: 2px;
+        }
+        .header p {
+            color: var(--text-light);
+            font-weight: 700;
+            font-size: 1.2em;
+            margin: 8px 0;
+        }
+        .day-section {
+            margin-bottom: 50px;
+        }
+        .day-title {
+            background-color: #eaf2f8;
+            color: #1a5276;
+            padding: 12px 24px;
+            border-radius: 10px;
+            font-size: 1.5em;
+            font-weight: 900;
+            margin-bottom: 25px;
+            display: inline-block;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+        .flow-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            align-items: stretch;
+        }
+        .step {
+            flex: 1 1 18%;
+            min-width: 200px;
+            background: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.06);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid #e0e0e0;
+            transition: transform 0.3s ease;
+        }
+        .step:hover {
+            transform: translateY(-5px);
+        }
+        .step img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+        }
+        .step-content {
+            padding: 18px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .step-number {
+            background: var(--secondary);
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1em;
+            font-weight: 900;
+            margin-right: 8px;
+        }
+        .step-title {
+            font-weight: 900;
+            color: var(--primary);
+            font-size: 1.25em;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        .step-desc {
+            font-size: 1.05em;
+            color: var(--text-light);
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+        .step-meta {
+            margin-top: auto;
+            font-size: 0.95em;
+            color: #d35400;
+            font-weight: 900;
+            background: #fdf2e9;
+            padding: 8px;
+            border-radius: 6px;
+            text-align: center;
+            letter-spacing: 1px;
+        }
+        .arrow {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8em;
+            color: #bdc3c7;
+            font-weight: bold;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 25px;
+            border-top: 3px dashed #ddd;
+            font-weight: 900;
+            color: #d35400;
+            font-size: 1.3em;
+            background: #fff9f5;
+            border-radius: 12px;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        @media (max-width: 768px) {
+            .step { flex: 1 1 100%; }
+            .arrow { padding: 10px 0; transform: rotate(90deg); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>台東慢活放鬆之旅</h1>
+        <p>三天兩夜 點到點路線與時間指南 (2026/12/24 - 12/26)</p>
+        <p style="font-size:1.05em; margin-top:12px; color: #d35400;">
+            ⭐ 交通工具：新大地名流125 (3台機車，6人同行，雙載舒適)<br>
+            ⭐ 住宿：領完車 ➔ 先去寄行李 ➔ 再去吃午餐
+        </p>
+    </div>
+
+    <!-- Day 1 -->
+    <div class="day-section">
+        <div class="day-title">Day 1：啟程與落地 (12/24)</div>
+        <div class="flow-grid">
+            <div class="step">
+                <img src="https://images.unsplash.com/photo-1511886929837-354d827aae26?auto=format&fit=crop&w=800&q=80" alt="火車站">
+                <div class="step-content">
+                    <div class="step-title"><span class="step-number">1</span>台東火車站</div>
+                    <div class="step-desc">12:15抵達 ➔ 出站右側翔順租機車 ➔ 取車出發</div>
+                    <div class="step-meta">車程 10 分鐘</div>
+                </div>
+            </div>
+            <div class="arrow">➔</div>
+            <div class="step">
+                <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=80" alt="凱旋會館">
+                <div class="step-content">
+                    <div class="step-title"><span class="step-number">2</span>台東凱旋會館</div>
+                    <div class="step-desc">抵達市區，先至會館寄放行李，輕鬆無負擔</div>
+                    <div class="step-meta">車程 10 分鐘</div>
+                </div>
+            </div>
+            <div class="arrow">➔</div>
+            <div class="step">
+                <img src="https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80" alt="市區午餐">
+                <div class="step-content">
+                    <div class="step-title"><span class="step-number">3</span>市區午餐</div>
+                    <div class="step-desc">榕樹下米苔目 / 老東台<br>品嚐在地小吃，座位寬敞舒適</div>
+                    <div class="step-meta">停留 1.5 小時</div>
+                </div>
+            </div>
+            <div class="arrow">➔</div>
+            <div class="step">
+                <img src="https://images.unsplash.com/photo-1549479328-989f668fc725?auto=format&fit=crop&w=800&q=80" alt="台東森林公園">
+                <div class="step-content">
+                    <div class="step-title"><span class="step-number">4</span>台東森林公園</div>
+                    <div class="step-desc">平緩綠意，可租電動四輪車輕鬆遊覽琵琶湖</div>
+                    <div class="step-meta">停留 2 小時</div>
+                </div>
+            </div>
+            <div class="arrow">➔</div>
+            <div class="step">
+                <img src="https://images.unsplash.com/photo-1563821034421-424a1801fb29?auto=format&fit=crop&w=800&q=80" alt="鐵花村">
+                <div class="step-content">
+                    <div class="step-title"><span class="step-number">5</span>鐵花村 & 晚餐</div>
+                    <div class="step-desc">漫步市集、彩繪燈籠，感受台東慢活夜氛圍</div>
+                    <div class="step-meta">夜間行程</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Day 2 -->
+    <div class="day-section">
+        <div class="day-title">Day 2：海岸與聽海 (12/25)</div>
+        <p style="color: var(--text-light); margin-top: -10px; margin-bottom: 20px; font-weight: 900; font-size: 1.1em;">從「台東凱旋會館」出發 ➔ (15-20分鐘)</p>
+        <div class="flow-grid">
+            <div class="step">
+                <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=800&q=80" alt="加路蘭海岸">
+                <div class="step-content">
+                    <div class="step-title"><span class="step-number">6</span>加路蘭海岸</div>
+                    <div class="step-desc">無敵海景與漂流木裝置藝術，好走好拍</div>
+                    <div class="step-meta">停留 1 小時</div>
+                </div>
+            </div>
+            <div class="arrow">➔</div>
+            <div class="step">
+                <img src="https://images.unsplash.com/photo-1533502844111-eec65449fb02?auto=format&fit=crop&w=800&q=80" alt="富山護漁區">
+                <div class="step-content">
+                    <div class="step-title"><span class="step-number">7</span>富山護漁區</div>
+                    <div class="step-desc">走在海上步道觀魚，平穩安全且風景療癒</div>
+                    <div class="step-meta">停留 1 小時</div>
+                </div>
+            </div>
+            <div class="arrow">➔</div>
+            <div class="step">
+                <img src="https://images.unsplash.com/photo-1537047902294-62a40c20a6ae?auto=format&fit=crop&w=800&q=80" alt="海景餐廳午餐">
+                <div class="step-content">
+                    <div class="step-title"><span class="step-number">8</span>海景餐廳午餐</div>
+                    <div class="step-desc">逐浪 / 可可娜<br>伴隨東海岸美景，享用放鬆的一餐</div>
+                    <div class="step-meta">停留 1.5 小時</div>
+                </div>
+            </div>
+            <div class="arrow">➔</div>
+            <div class="step">
+                <img src="https://images.unsplash.com/photo-1552354516-419aee9dcf37?auto=format&fit=crop&w=800&q=80" alt="海濱公園">
+                <div class="step-content">
+                    <div class="step-title"><span class="step-number">9</span>海濱公園 & 放空</div>
+                    <div class="step-desc">迎曙之濱、大藤編生命之樹合影，吹海風放空</div>
+                    <div class="step-meta">停留 1 小時</div>
+                </div>
+            </div>
+            <div class="arrow">➔</div>
+            <div class="step">
+                <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=800&q=80" alt="原住民風味晚餐">
+                <div class="step-content">
+                    <div class="step-title"><span class="step-number">10</span>原住民風味晚餐</div>
+                    <div class="step-desc">原始部落 / 響羅雷<br>熱鬧氣氛與炭烤雞美食 (需預訂)</div>
+                    <div class="step-meta">停留 2 小時</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Day 3 -->
+    <div class="day-section">
+        <div class="day-title">Day 3：試歸與採購 (12/26)</div>
+        <p style="color: var(--text-light); margin-top: -10px; margin-bottom: 20px; font-weight: 900; font-size: 1.1em;">「台東凱旋會館」退房辦理 ➔ (10分鐘)</p>
+        <div class="flow-grid">
+            <div class="step">
+                <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=800&q=80" alt="卑南遺址公園">
+                <div class="step-content">
+                    <div class="step-title"><span class="step-number">11</span>卑南遺址公園</div>
+                    <div class="step-desc">陽光與大片草地，平緩林蔭散步</div>
+                    <div class="step-meta">停留 1.5 小時</div>
+                </div>
+            </div>
+            <div class="arrow">➔</div>
+            <div class="step">
+                <img src="https://images.unsplash.com/photo-1564834724105-918b73d1b9e0?auto=format&fit=crop&w=800&q=80" alt="市區午餐">
+                <div class="step-content">
+                    <div class="step-title"><span class="step-number">12</span>市區午餐</div>
+                    <div class="step-desc">補齊這兩天沒吃到的口袋美食名單</div>
+                    <div class="step-meta">停留 1.5 小時</div>
+                </div>
+            </div>
+            <div class="arrow">➔</div>
+            <div class="step">
+                <img src="https://images.unsplash.com/photo-1607344645866-009c320b63e0?auto=format&fit=crop&w=800&q=80" alt="伴手禮採購">
+                <div class="step-content">
+                    <div class="step-title"><span class="step-number">13</span>伴手禮採購</div>
+                    <div class="step-desc">陳記麻糬、楊記地瓜酥，滿載好滋味</div>
+                    <div class="step-meta">停留 1 小時</div>
+                </div>
+            </div>
+            <div class="arrow">➔</div>
+            <div class="step">
+                <img src="https://images.unsplash.com/photo-1582236528859-994c6536bf30?auto=format&fit=crop&w=800&q=80" alt="還車與歸途">
+                <div class="step-content">
+                    <div class="step-title"><span class="step-number">14</span>還車 & 歸途</div>
+                    <div class="step-desc">站前歸還機車 ➔ 15:00 進入車站候車 ➔ 16:00 搭車回程</div>
+                    <div class="step-meta">準備回家</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        溫馨提醒：2026/12/27 (日) 可以在家休息一天後收心準備上班 👋<br>
+        <span style="font-size:1.2em; color: #e67e22; display: inline-block; margin-top: 10px;">開心出門，愉快回家 😊</span>
+    </div>
+</div>
+
+</body>
+</html>
